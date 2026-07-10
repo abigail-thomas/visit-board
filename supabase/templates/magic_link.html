@@ -1,0 +1,10 @@
+<h2>Sign in to Loiter</h2>
+<p>Your sign-in code is:</p>
+<p style="font-size:28px;font-weight:bold;letter-spacing:6px;">{{ .Token }}</p>
+<p>Or click this link to sign in:</p>
+<p>
+  <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email">
+    Sign in to Loiter
+  </a>
+</p>
+<p>This code expires in 1 hour and can only be used once.</p>

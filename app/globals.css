@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  Loiter — warm, inviting "places you love" aesthetic.
+  Paper-warm neutrals + a terracotta accent. Light & dark aware.
+*/
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --background: #faf7f2;
+  --surface: #ffffff;
+  --surface-2: #f3ede3;
+  --foreground: #2a2620;
+  --muted: #8a8175;
+  --border: #e7ddcf;
+  --accent: #dd5c3a;
+  --accent-fg: #ffffff;
+  --accent-soft: #f7e5dd;
+  --ring: #dd5c3a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #14110d;
+    --surface: #1e1a15;
+    --surface-2: #26211a;
+    --foreground: #f0eae0;
+    --muted: #a49a8b;
+    --border: #332c22;
+    --accent: #f2724c;
+    --accent-fg: #1a1109;
+    --accent-soft: #3a271e;
+    --ring: #f2724c;
   }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/*
+  next/font (layout.tsx) injects the real Geist font values at runtime via a
+  *class* on <html> (specificity 0,1,0), which always wins over this element
+  selector (0,0,1). These fallbacks exist only so IDEs/linters can resolve the
+  custom properties and to provide a graceful system-font fallback.
+*/
+html {
+  --font-geist-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-geist-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Pinterest-style masonry via CSS columns */
+.masonry {
+  column-gap: 1rem;
+}
+.masonry > * {
+  break-inside: avoid;
+  margin-bottom: 1rem;
 }
